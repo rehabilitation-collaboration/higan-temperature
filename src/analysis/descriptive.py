@@ -62,6 +62,60 @@ def compute_higan_comparison(
     return pd.DataFrame(results)
 
 
+def test_spring_autumn_asymmetry(
+    cp_results: pd.DataFrame,
+    station_key: str,
+) -> dict:
+    """Test whether spring and autumn equinox offsets differ significantly.
+
+    Uses Wilcoxon signed-rank test (paired by year) and independent Mann-Whitney U.
+
+    Returns dict with test statistics and descriptive comparison.
+    """
+    paired = cp_results[["year", "spring_offset", "autumn_offset"]].dropna()
+
+    result = {
+        "station": station_key,
+        "n_paired_years": len(paired),
+        "spring_median": None,
+        "autumn_median": None,
+        "spring_abs_median": None,
+        "autumn_abs_median": None,
+    }
+
+    if len(paired) < 10:
+        result["wilcoxon_p"] = None
+        result["wilcoxon_stat"] = None
+        result["mannwhitney_p"] = None
+        result["significant"] = False
+        return result
+
+    spring = paired["spring_offset"]
+    autumn = paired["autumn_offset"]
+
+    result["spring_median"] = spring.median()
+    result["autumn_median"] = autumn.median()
+    result["spring_abs_median"] = spring.abs().median()
+    result["autumn_abs_median"] = autumn.abs().median()
+
+    # Wilcoxon signed-rank on absolute offsets (paired by year)
+    try:
+        w_stat, w_p = stats.wilcoxon(spring.abs(), autumn.abs())
+        result["wilcoxon_stat"] = w_stat
+        result["wilcoxon_p"] = w_p
+    except ValueError:
+        result["wilcoxon_stat"] = None
+        result["wilcoxon_p"] = None
+
+    # Mann-Whitney U on raw offsets (spring vs autumn direction)
+    u_stat, u_p = stats.mannwhitneyu(spring, autumn, alternative="two-sided")
+    result["mannwhitney_stat"] = u_stat
+    result["mannwhitney_p"] = u_p
+
+    result["significant"] = (result.get("wilcoxon_p") or 1.0) < 0.05
+    return result
+
+
 def compute_annual_profile(
     df: pd.DataFrame,
     station_key: str,

@@ -19,7 +19,7 @@
 
 ### 2. Škvareninová et al. 2022 — Ice Saints (Eisheilige)
 - **Citation:** Škvareninová J, Lukasová V, Borsányi P, Kvas A, Vido J, Štefková J, Škvarenina J. The effect of climate change on spring frosts and flowering of *Crataegus laevigata* — The indicator of the validity of the weather lore about "The Ice Saints." *Ecological Indicators*. 2022;143:109442.
-- **DOI:** 10.1016/j.ecolind.2022.109442 (PII: S1470160X2201161X)
+- **DOI:** 10.1016/j.ecolind.2022.109688 (PII: S1470160X2201161X)
 - **Proverb tested:** "Frost on the Ice Saints burns all the flowers" (May 11-14 frost risk)
 - **Data:** Frost occurrence at 0.05m and 2.0m heights, hawthorn flowering phenology (BBCH scale), 5 stations in Slovakia at 160-700m a.s.l., 1987-2016
 - **Methods:** Linear trend analysis of phenological dates, frost probability during Ice Saints window (8-18 May)
@@ -36,14 +36,15 @@
 - **DOI:** 10.3389/fenvs.2025.1661905
 - **Proverb tested:** "The heat of Dog Days on double Beginning of Spring of the Lunar Years" (double Lìchūn → hotter Dog Days)
 - **Data:** China Surface Climate Data Daily V3.0, 699 stations, 1966-2019
-- **Methods:** 5th-degree polynomial fitting (R² ≈ 0.90), Temperature-Humidity Index, threshold classification (>65% days exceeding criterion), comparative BSLY vs Normal Years
+- **Methods:** 5th-degree polynomial least-square fitting (R² ≈ 0.90), Temperature-Humidity Index, threshold classification (>65% days exceeding criterion), comparative BSLY vs Normal Years
 - **Key results:**
-  - Validated for origin region (Jiangsu-Zhejiang-Shanghai) and 15.9% of China
+  - RW (Rapid Warming) criterion met across 60.6% of China's area; strongest in origin region (Jiangsu-Zhejiang-Shanghai, 35.8%)
+  - DDH (Dog Days Heat) prediction applied to 15.9% of China's total area (67.2% of southern region)
   - BSLY show 23.5% more pronounced spring warming
-  - 67.2% of southern China validates Dog Days heat prediction
-  - Non-conforming: high latitude/elevation regions
-- **Limitations:** Regional heterogeneity; no classical hypothesis testing; no field studies
-- **Relevance:** Demonstrates regional variation in proverb validity — our 8-station latitudinal analysis mirrors this approach. Their lack of formal statistical testing is a weakness we can improve on.
+  - Non-conforming: high latitude/elevation regions (32.4% of area)
+- **Limitations:** Regional heterogeneity; **no classical hypothesis testing (no p-values reported anywhere)**; no field studies; polynomial fitting is descriptive, not mechanistic
+- **Strengths we should acknowledge:** Massive spatial coverage (699 stations), THI as perceptual temperature metric, clear regional classification framework (strong/moderate/weak/non-conforming)
+- **Relevance:** Demonstrates regional variation in proverb validity — our 8-station latitudinal analysis mirrors this approach. Their lack of formal statistical testing is a key weakness we improve on (PELT + bootstrap CI + Mann-Kendall). Our change point detection directly answers "when does the season transition?" rather than fitting a smooth curve. Discussion point: their "RW" warming period (31-46 days post-Beginning of Spring) maps loosely to our spring equinox transition window.
 
 ## Research Gap Confirmation
 
@@ -67,6 +68,6 @@
 ## Methods References (to verify)
 
 - **PELT algorithm:** Killick R, Fearnhead P, Eckley IA. Optimal Detection of Changepoints with a Linear Computational Cost. *JASA*. 2012;107(500):1590-1598.
-- **ruptures library:** Truong C, Oudre L, Vayer N. Selective review of offline change point detection methods. *Signal Processing*. 2020;167:107299.
+- **ruptures library:** Truong C, Oudre L, Vayatis N. Selective review of offline change point detection methods. *Signal Processing*. 2020;167:107299.
 - **Mann-Kendall test:** Mann HB. Nonparametric Tests Against Trend. *Econometrica*. 1945;13(3):245-259. Kendall MG. *Rank Correlation Methods*. 1948.
 - **STL decomposition:** Cleveland RB, Cleveland WS, McRae JE, Terpenning I. STL: A Seasonal-Trend Decomposition Procedure Based on Loess. *Journal of Official Statistics*. 1990;6(1):3-73.

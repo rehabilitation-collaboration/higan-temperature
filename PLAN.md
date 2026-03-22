@@ -121,18 +121,21 @@
 
 変更対象: `manuscript/`
 
-- [ ] Title & Abstract
-- [ ] Introduction（研究ギャップ、他国の先行事例、本研究の目的）
-- [ ] Methods（データ、分析手法の詳細）
-- [ ] Results（Phase 2の結果を構造化）
-- [ ] Discussion（ことわざの妥当性、温暖化の影響、限界、将来展望）
-- [ ] References
-- [ ] 図表（6-8枚目安）
-- [ ] Supplementary Materials
+- [x] Title & Abstract
+- [x] Introduction（研究ギャップ、他国の先行事例、本研究の目的）
+- [x] Methods（データ、分析手法の詳細）
+- [x] Results（Phase 2の結果を構造化）
+- [x] Discussion（ことわざの妥当性、温暖化の影響、限界、将来展望）
+- [x] References（全9件DOI検証済み、Skvareninova DOI修正、Truong著者名修正）
+- [x] 図表（6枚生成: boxplot, profile, trend, latitude, era, histogram）
+- [ ] Supplementary Materials（未着手）
+- [ ] HAC標準誤差の計算（paper-medrxiv.mdルール、次セッションで実施）
+- [ ] 因果的言語チェック（paper-medrxiv.mdルール、次セッションで実施）
+- [ ] 阿修羅・文殊レビュー（別セッションで実施）
 
 ## Phase 4: 投稿
 
-- [ ] EarthArXivフォーマット確認・PDF作成
+- [x] EarthArXivフォーマット確認・PDF作成（23ページ, 1.4MB, カバーシート付き）
 - [ ] GitHubリポジトリ公開（rehabilitation-collaboration org）
 - [ ] EarthArXiv投稿
 - [ ] Weather, Climate, and Society投稿準備
