@@ -128,10 +128,22 @@
 - [x] Discussion（ことわざの妥当性、温暖化の影響、限界、将来展望）
 - [x] References（全9件DOI検証済み、Skvareninova DOI修正、Truong著者名修正）
 - [x] 図表（6枚生成: boxplot, profile, trend, latitude, era, histogram）
-- [ ] Supplementary Materials（未着手）
-- [ ] HAC標準誤差の計算（paper-medrxiv.mdルール、次セッションで実施）
-- [ ] 因果的言語チェック（paper-medrxiv.mdルール、次セッションで実施）
-- [ ] 阿修羅・文殊レビュー（別セッションで実施）
+- [x] Supplementary Materials（Table S1-S3）
+- [x] HAC標準誤差の計算（Table 5b）
+- [x] 因果的言語チェック（§4.2修正済み）
+- [x] 阿修羅・文殊レビュー（2026-03-22完了）
+- [x] GPT-4o査読対応（2026-03-23完了）
+  - [x] 全期間PELT感度分析（100%一致、Table S2）
+  - [x] BH多重比較補正（24検定、Table 4/5a更新）
+  - [x] 効果量Cohen's d（§3.1追加）
+  - [x] Block bootstrap Wilcoxon（§2.6/§4.5追加）
+  - [x] MK variance correction Hamed-Rao（Table S3）
+  - [x] 用語統一（§2.3: "PELT-detected temperature change points"定義）
+  - [x] トーン調整（§4.1/Abstract: "approximately consistent"）
+  - [x] 因果言語弱化（§4.2: "suggests"/"is consistent with"）
+  - [x] §4.5 Limitations大幅改訂（estimand/探索バイアス/空間相関/時系列依存）
+  - [x] References追加（Benjamini & Hochberg 1995, Hamed & Rao 1998）
+  - [x] PDF再生成（30ページ, 1.5MB）
 
 ## Phase 4: 投稿
 

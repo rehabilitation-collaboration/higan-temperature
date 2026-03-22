@@ -20,9 +20,9 @@ ORCID: 0009-0005-3615-0670
 
 **Methods:** We analyzed daily mean temperature data from eight Japan Meteorological Agency stations spanning latitudes 26.3--43.1°N over 76 years (1950--2025). Temperature transition points were identified using the Pruned Exact Linear Time (PELT) change point detection algorithm and segmented regression with bootstrap confidence intervals. Temporal trends were assessed via Mann-Kendall tests, and spring--autumn asymmetry was evaluated using Wilcoxon signed-rank tests. All tests used a two-sided significance threshold of *α* = 0.05.
 
-**Results:** The proverb showed partial validity with pronounced seasonal asymmetry. Autumn temperature transitions occurred close to the autumnal equinox (median offset: +4.0 days; interquartile range [IQR]: -2.0 to +14.0), whereas spring transitions lagged substantially behind the vernal equinox (median offset: +10.0 days; IQR: 0.0 to +16.0). This spring--autumn asymmetry was statistically significant at six of eight stations (Wilcoxon *p* < 0.05). Mann-Kendall tests revealed significant increasing trends in autumn offsets at four stations (+0.12 to +0.18 days/year, *p* < 0.05), indicating that autumn cooling is progressively delayed---likely due to climate warming. Naha (26.3°N) exhibited distinctly large offsets in both seasons, consistent with subtropical thermal inertia.
+**Results:** The proverb showed approximate consistency with autumn temperature patterns but not spring. Autumn PELT-detected transition points occurred close to the autumnal equinox (median offset: +4.0 days; interquartile range [IQR]: -2.0 to +14.0; Cohen's *d* = 0.25--0.51), whereas spring transitions lagged substantially behind the vernal equinox (median offset: +10.0 days; IQR: 0.0 to +16.0; *d* = 0.26--0.76). This spring--autumn asymmetry was statistically significant at four of eight stations after Benjamini-Hochberg correction (*q* < 0.05). Mann-Kendall tests revealed significant increasing trends in autumn offsets at four stations (+0.12 to +0.18 days/year, *q* < 0.05), suggesting that autumn cooling is progressively delayed. Sensitivity analyses (unrestricted PELT, block bootstrap, modified Mann-Kendall) confirmed the robustness of all primary findings. Naha (26.3°N) exhibited distinctly large offsets in both seasons, consistent with subtropical thermal inertia.
 
-**Conclusions:** The proverb *atsusa samusa mo higan made* is more accurate for autumn than for spring, and its validity for autumn is declining under climate change. These findings parallel international studies showing that traditional weather knowledge, while rooted in genuine climatic patterns, requires reinterpretation as global temperatures rise.
+**Conclusions:** The proverb *atsusa samusa mo higan made* is approximately consistent with autumn temperature patterns but not spring, and the correspondence for autumn appears to be declining over time---a trend consistent with climate warming. These findings parallel international studies showing that traditional weather knowledge, while rooted in genuine climatic patterns, requires reinterpretation as temperatures rise.
 
 **Keywords:** weather proverb, equinox, change point detection, PELT, climate change, Japan, seasonal transition, folklore verification
 
@@ -32,7 +32,7 @@ ORCID: 0009-0005-3615-0670
 
 Weather proverbs represent a form of traditional ecological knowledge, distilling centuries of empirical observation into memorable aphorisms. While often dismissed as unscientific, these sayings may encode genuine climatic signals that merit formal evaluation. Recent studies have shown that statistical verification of weather folklore can yield insights into both the reliability of traditional knowledge and the impacts of contemporary climate change.
 
-Matczak et al. (2020) systematically tested 28 Polish weather proverbs using contingency tables and Heidke Skill Scores, finding that most proverbs performed only marginally above chance (overall HSS = 0.01), with accuracy declining over time---a pattern attributed to climate change and the geographic displacement of proverb origins following post-World War II border shifts. Skvareninova et al. (2022) examined the European "Ice Saints" folklore (predicting late frost around May 11--14) in Slovakia and discovered a climate-change paradox: earlier hawthorn flowering now overlaps *more* with the frost window at lower altitudes, reshaping the mechanism by which the proverb remains relevant. Chen et al. (2025) assessed a Chinese lunisolar agricultural proverb across 699 stations, showing strong regional heterogeneity---the proverb's rapid warming criterion was met across 60.6% of China's area, with strongest agreement in its region of origin (Jiangsu--Zhejiang--Shanghai), but the associated summer heat prediction applied to only 15.9% of China's total area.
+Matczak et al. (2020) systematically tested 28 Polish weather proverbs using contingency tables and Heidke Skill Scores (HSS), finding that most proverbs performed only marginally above chance (overall HSS = 0.01), with accuracy declining over time---a pattern attributed to climate change and the geographic displacement of proverb origins following post-World War II border shifts. Skvareninova et al. (2022) examined the European "Ice Saints" folklore (predicting late frost around May 11--14) in Slovakia and discovered a climate-change paradox: earlier hawthorn flowering now overlaps *more* with the frost window at lower altitudes, reshaping the mechanism by which the proverb remains relevant. Chen et al. (2025) assessed a Chinese lunisolar agricultural proverb across 699 stations, showing strong regional heterogeneity---the proverb's rapid warming criterion was met across 60.6% of China's area, with strongest agreement in its region of origin (Jiangsu--Zhejiang--Shanghai), but the associated summer heat prediction applied to only 15.9% of China's total area.
 
 Despite this growing body of international research, Japanese weather proverbs remain entirely unexamined in the peer-reviewed literature. Searches of PubMed, Web of Science, CiNii, and J-STAGE using both English and Japanese keywords yielded no formal studies. This gap is notable given Japan's rich meteorological folklore and the country's extensive, high-quality observational records maintained by the Japan Meteorological Agency (JMA).
 
@@ -69,9 +69,9 @@ Astronomical equinox dates were computed for each year using the PyEphem library
 
 ### 2.3 Change point detection
 
-Temperature transition points were identified using the Pruned Exact Linear Time (PELT) algorithm (Killick et al., 2012) implemented in the Python *ruptures* library (Truong et al., 2020). For each station-year combination, PELT was applied to the 365/366-day mean temperature series with the following parameters: radial basis function (RBF) kernel, minimum segment size of 14 days, and Bayesian Information Criterion (BIC) penalty (2 × log *n*). As noted in §2.1, any remaining missing values after initial quality control were filled by linear interpolation at this stage, as the PELT algorithm requires complete data.
+PELT-detected temperature change points (hereafter "transition points") were identified using the Pruned Exact Linear Time (PELT) algorithm (Killick et al., 2012) implemented in the Python *ruptures* library (Truong et al., 2020). These transition points represent statistically detected regime shifts in the daily temperature series and do not necessarily correspond to physiologically perceived or climatologically defined seasonal boundaries. For each station-year combination, PELT was applied to the 365/366-day mean temperature series with the following parameters: radial basis function (RBF) kernel, minimum segment size of 14 days, and Bayesian Information Criterion (BIC) penalty (2 × log *n*). As noted in §2.1, any remaining missing values after initial quality control were filled by linear interpolation at this stage, as the PELT algorithm requires complete data.
 
-For each year, the change point nearest to the vernal equinox (within ±60 days) was identified as the spring transition point, and similarly for the autumnal equinox. The offset was defined as:
+For each year, the change point nearest to the vernal equinox (within ±60 days) was identified as the spring transition point, and similarly for the autumnal equinox. As a sensitivity analysis, we also performed unrestricted change point selection (no ±60-day window), selecting the nearest change point to each equinox from all PELT-detected points across the full year (see §4.5). The offset was defined as:
 
 *offset* = DOY<sub>transition</sub> − DOY<sub>equinox</sub>
 
@@ -87,23 +87,25 @@ where *d* is the day of year, *bp* is the breakpoint, *β*<sub>1</sub> is the pr
 
 ### 2.5 Temporal trend analysis
 
-Secular trends in the spring and autumn offsets were assessed using the Mann-Kendall nonparametric trend test (Mann, 1945; Kendall, 1948), with Sen's slope estimator providing the magnitude of change in days per year. Stations with fewer than 10 valid offset values were excluded from trend analysis. As a robustness check, ordinary least squares (OLS) regression of offset on year was also performed with Newey-West heteroskedasticity- and autocorrelation-consistent (HAC) standard errors (lag = ⌊*n*<sup>1/3</sup>⌋) to account for potential serial correlation in the annual offset series.
+Secular trends in the spring and autumn offsets were assessed using the Mann-Kendall nonparametric trend test (Mann, 1945; Kendall, 1948), with Sen's slope estimator providing the magnitude of change in days per year. Stations with fewer than 10 valid offset values were excluded from trend analysis. As robustness checks, we performed: (1) ordinary least squares (OLS) regression of offset on year with Newey-West heteroskedasticity- and autocorrelation-consistent (HAC) standard errors (lag = ⌊*n*<sup>1/3</sup>⌋) to account for potential serial correlation in the annual offset series; and (2) the Hamed and Rao (1998) modified Mann-Kendall test, which corrects the variance of the S statistic for autocorrelation.
 
-To examine era-specific patterns, the study period was divided into three intervals: 1950--1979 (pre-warming baseline, *n* = 30 years), 1980--1999 (transition period, *n* = 20 years), and 2000--2025 (recent warming, *n* = 26 years).
+As an exploratory analysis, the study period was divided into three intervals: 1950--1979 (pre-warming baseline, *n* = 30 years), 1980--1999 (transition period, *n* = 20 years), and 2000--2025 (recent warming, *n* = 26 years). These boundaries were chosen to approximate the onset of accelerated global warming identified in the climate literature.
 
 ### 2.6 Spring--autumn asymmetry test
 
-The asymmetry between spring and autumn offsets was tested using the Wilcoxon signed-rank test (paired, two-sided), comparing the absolute offset values for the same year at each station. This nonparametric approach was chosen because the offset distributions showed substantial deviation from normality.
+The asymmetry between spring and autumn offsets was tested using the Wilcoxon signed-rank test (paired, two-sided), comparing the absolute offset values for the same year at each station. This nonparametric approach was chosen because the offset distributions showed substantial deviation from normality. To account for potential temporal dependence in the paired offset series, we supplemented standard Wilcoxon tests with block bootstrap *p*-values (block length = 5 years, 10,000 resamples). Across all analyses, 24 hypothesis tests were performed (8 Wilcoxon signed-rank tests + 16 Mann-Kendall tests [8 stations × 2 seasons]). Benjamini-Hochberg (BH) correction (Benjamini & Hochberg, 1995) was applied jointly to control the false discovery rate at *q* < 0.05.
 
 ### 2.7 Software
 
-All analyses were performed in Python 3.14 using *ruptures* 1.1.9 for PELT, *pymannkendall* 1.4.3 for Mann-Kendall tests, *scipy* 1.15.2 for Wilcoxon tests, *statsmodels* 0.14.4 for regression, and *ephem* 4.2 for equinox calculations. Code and data are available at [GitHub repository URL].
+All analyses were performed in Python 3.14 using *ruptures* 1.1.9 for PELT, *pymannkendall* 1.4.3 for Mann-Kendall tests (including Hamed-Rao modification), *scipy* 1.15.2 for Wilcoxon tests, *statsmodels* 0.14.4 for regression and Benjamini-Hochberg correction, and *ephem* 4.2 for equinox calculations. Code and data are available at https://github.com/rehabilitation-collaboration/higan-temperature.
 
 ## 3. Results
 
 ### 3.1 Overall offset distributions
 
-Across all 608 station-year combinations, the PELT-detected autumn temperature transition occurred a median of 4.0 days after the autumnal equinox (IQR: −2.0 to +14.0 days; mean ± SD: 5.5 ± 11.7 days). In contrast, the spring transition lagged 10.0 days behind the vernal equinox (IQR: 0.0 to +16.0 days; mean ± SD: 7.6 ± 14.1 days) (Table 2, Figure 1).
+Across 608 station-year combinations (8 stations × 76 years), 606 yielded transition points within the ±60-day search window (two Naha years had no change point within the window). Among these 606 valid cases, the PELT-detected autumn temperature transition occurred a median of 4.0 days after the autumnal equinox (IQR: −2.0 to +14.0 days; mean ± SD: 5.5 ± 11.7 days). In contrast, the spring transition lagged 10.0 days behind the vernal equinox (IQR: 0.0 to +16.0 days; mean ± SD: 7.6 ± 14.1 days) (Table 2, Figure 1, Figure 6).
+
+The annual temperature profile for Tokyo (Figure 2) illustrates the typical relationship between equinox dates and temperature transitions.
 
 **Table 2.** PELT-detected temperature transition offsets from the equinox, by station and season (1950--2025).
 
@@ -118,6 +120,8 @@ Across all 608 station-year combinations, the PELT-detected autumn temperature t
 | Fukuoka | +10.0 | −1.0 to +15.2 | +7.5 ± 14.6 | +3.0 | −6.2 to +14.0 | +3.6 ± 12.8 |
 | Naha | +15.0 | +5.0 to +25.0 | +12.1 ± 18.3 | +13.5 | +3.0 to +22.0 | +13.2 ± 14.3 |
 | **All** | **+10.0** | **0.0 to +16.0** | **+7.6 ± 14.1** | **+4.0** | **−2.0 to +14.0** | **+5.5 ± 11.7** |
+
+Effect sizes (Cohen's *d* = mean offset / SD) ranged from small to medium: spring *d* = 0.26--0.76 (median across stations: 0.52), autumn *d* = 0.25--0.51 for temperate stations (median: 0.38). Naha was an exception with a large autumn effect size (*d* = 0.93). These values indicate that equinox offsets, while statistically significant, represent modest departures relative to year-to-year variability.
 
 ### 3.2 Segmented regression breakpoints
 
@@ -140,24 +144,28 @@ Segmented regression models showed strong goodness of fit (mean *R*² = 0.85, ra
 
 ### 3.3 Spring--autumn asymmetry
 
-The Wilcoxon signed-rank test indicated significant spring--autumn asymmetry (spring absolute offsets > autumn absolute offsets) at six of eight stations (*p* < 0.05; Table 4). The two non-significant stations were Fukuoka (*p* = 0.076) and Naha (*p* = 0.059), both showing marginal asymmetry. Naha exhibited a distinctive pattern: both spring and autumn offsets were large (medians +15.0 and +13.5 days, respectively), suggesting that neither equinox serves as a reliable temperature transition marker in the subtropics.
+The Wilcoxon signed-rank test indicated significant spring--autumn asymmetry (spring absolute offsets > autumn absolute offsets) at six of eight stations (*p* < 0.05; Table 4). After Benjamini-Hochberg (BH) correction across all 24 hypothesis tests (see §2.5--2.6), four stations retained significance (Tokyo, Osaka, Nagoya, Sendai; *q* < 0.05), while Sapporo (*q* = 0.088) and Hiroshima (*q* = 0.078) became non-significant. Block bootstrap *p*-values, which account for temporal dependence, were uniformly smaller than standard Wilcoxon *p*-values, confirming that the asymmetry results are robust to autocorrelation (Table 4). The two stations that were non-significant even before correction---Fukuoka (*p* = 0.076) and Naha (*p* = 0.059)---both showed marginal asymmetry. Naha exhibited a distinctive pattern: both spring and autumn offsets were large (medians +15.0 and +13.5 days, respectively), suggesting that neither equinox serves as a reliable transition point marker in the subtropics.
 
 **Table 4.** Wilcoxon signed-rank test for spring--autumn asymmetry of absolute offsets.
 
-| Station | *n* | Spring abs. median | Autumn abs. median | Wilcoxon W | p-value | Significant |
-|-----------|----:|-------------------:|-------------------:|-----------:|--------:|:-----------:|
-| Sapporo | 76 | 10.0 | 9.0 | 1030.0 | 0.037 | Yes |
-| Sendai | 76 | 15.0 | 9.0 | 985.0 | 0.013 | Yes |
-| Tokyo | 76 | 12.0 | 8.5 | 753.0 | <0.001 | Yes |
-| Nagoya | 76 | 10.0 | 7.5 | 875.0 | 0.002 | Yes |
-| Osaka | 76 | 10.0 | 6.5 | 822.0 | <0.001 | Yes |
-| Hiroshima | 76 | 10.0 | 9.0 | 1042.5 | 0.029 | Yes |
-| Fukuoka | 76 | 12.5 | 9.0 | 1120.0 | 0.076 | No |
-| Naha | 76 | 20.0 | 13.5 | 1007.5 | 0.059 | No |
+| Station | *n* | Spring abs. median | Autumn abs. median | Wilcoxon W | *p* | *q* (BH) | *p* (bootstrap) | Sig. (BH) |
+|-----------|----:|-------------------:|-------------------:|-----------:|--------:|--------:|--------:|:-----------:|
+| Sapporo | 76 | 10.0 | 9.0 | 1030.0 | 0.037 | 0.088 | <0.001 | No |
+| Sendai | 76 | 15.0 | 9.0 | 985.0 | 0.013 | 0.040 | <0.001 | Yes |
+| Tokyo | 76 | 12.0 | 8.5 | 753.0 | <0.001 | 0.006 | <0.001 | Yes |
+| Nagoya | 76 | 10.0 | 7.5 | 875.0 | 0.002 | 0.017 | <0.001 | Yes |
+| Osaka | 76 | 10.0 | 6.5 | 822.0 | <0.001 | 0.011 | <0.001 | Yes |
+| Hiroshima | 76 | 10.0 | 9.0 | 1042.5 | 0.029 | 0.078 | <0.001 | No |
+| Fukuoka | 76 | 12.5 | 9.0 | 1120.0 | 0.076 | 0.130 | <0.001 | No |
+| Naha | 74 | 20.0 | 13.5 | 1007.5 | 0.059 | 0.113 | <0.001 | No |
+
+*Note: q values are Benjamini-Hochberg adjusted across all 24 hypothesis tests. Bootstrap p-values are from block bootstrap (block length = 5 years, 10,000 resamples).*
 
 ### 3.4 Temporal trends
 
-Mann-Kendall tests revealed no significant temporal trends in spring offsets at any station (all *p* > 0.05, slope ≈ 0 days/year). In contrast, autumn offsets showed significant increasing trends at four of eight stations (Table 5a): Sapporo (+0.16 days/year, *p* = 0.003), Nagoya (+0.12 days/year, *p* = 0.012), Osaka (+0.12 days/year, *p* = 0.012), and Fukuoka (+0.18 days/year, *p* = 0.005). Three additional stations showed near-significant increases (Sendai *p* = 0.061, Tokyo *p* = 0.092, Hiroshima *p* = 0.052). Newey-West HAC standard errors corroborated these findings (Table 5b): all four significant autumn trends remained significant under HAC correction, with SE ratios of 0.81--0.93× relative to conventional OLS, indicating minimal serial correlation in the annual offset series. For Sendai, the autumn trend that was non-significant under Mann-Kendall (*p* = 0.061) became significant under HAC OLS (*p* = 0.027), suggesting the nonparametric test may be conservative at this station.
+Mann-Kendall tests revealed no significant temporal trends in spring offsets at any station (all *p* > 0.05, slope ≈ 0 days/year). In contrast, autumn offsets showed significant increasing trends at four of eight stations (Table 5a, Figure 3): Sapporo (+0.16 days/year, *p* = 0.003), Nagoya (+0.12 days/year, *p* = 0.012), Osaka (+0.12 days/year, *p* = 0.012), and Fukuoka (+0.18 days/year, *p* = 0.005). After BH correction, all four retained significance (*q* < 0.05). Three additional stations showed near-significant increases (Sendai *p* = 0.061, Tokyo *p* = 0.092, Hiroshima *p* = 0.052).
+
+The Hamed-Rao modified Mann-Kendall test, which corrects for autocorrelation in the variance of the S statistic, yielded consistent results: the same four stations remained significant, and Hiroshima autumn additionally became significant (*p* = 0.047 modified vs. 0.052 original). Newey-West HAC standard errors further corroborated these findings (Table 5b): all four significant autumn trends remained significant under HAC correction, with SE ratios of 0.81--0.93× relative to conventional OLS, indicating minimal serial correlation in the annual offset series. For Sendai, the autumn trend that was non-significant under Mann-Kendall (*p* = 0.061) became significant under HAC OLS (*p* = 0.027), suggesting the nonparametric test may be conservative at this station.
 
 **Table 5a.** Mann-Kendall trend test results for equinox offsets (1950--2025).
 
@@ -186,7 +194,7 @@ Mann-Kendall tests revealed no significant temporal trends in spring offsets at 
 
 ### 3.5 Era comparison
 
-Dividing the study period into three eras revealed a clear temporal pattern in autumn offsets (Table 6). During the 1950--1979 baseline period, autumn transitions occurred close to or even before the equinox (median offsets: −6.0 to +3.0 days). By the 2000--2025 period, autumn offsets had shifted markedly later (+3.5 to +9.0 days for temperate stations). The most dramatic shift was observed in Fukuoka: from a median of −6.0 days (pre-equinox) in 1950--1979 to +9.0 days (post-equinox) in 2000--2025, a shift of 15 days.
+Dividing the study period into three eras revealed a clear temporal pattern in autumn offsets (Table 6, Figure 5). During the 1950--1979 baseline period, autumn transitions occurred close to or even before the equinox (median offsets: −6.0 to +3.0 days). By the 2000--2025 period, autumn offsets had shifted markedly later (+3.5 to +9.0 days for temperate stations). The most dramatic shift was observed in Fukuoka: from a median of −6.0 days (pre-equinox) in 1950--1979 to +9.0 days (post-equinox) in 2000--2025, a shift of 15 days.
 
 Spring offsets showed a contrasting pattern, with slight decreases in recent decades at several temperate stations (e.g., Sapporo: +10.0 to +2.5 days; Tokyo: +10.0 to +5.0 days), consistent with earlier spring warming onset under climate change.
 
@@ -205,23 +213,23 @@ Spring offsets showed a contrasting pattern, with slight decreases in recent dec
 
 ## 4. Discussion
 
-### 4.1 Proverb validity: autumn yes, spring no
+### 4.1 Proverb validity: autumn approximately consistent, spring not
 
-Our results indicate that the proverb *atsusa samusa mo higan made* is partially valid: it is a reasonable approximation for autumn but not for spring. The autumn equinox appears to serve as a useful marker for the seasonal cooling transition, with a median offset of only +4.0 days. In contrast, the spring warming transition consistently lags the vernal equinox by approximately 10 days, and the asymmetry is statistically significant at six of eight stations.
+Our results indicate that the proverb *atsusa samusa mo higan made* is approximately consistent with observed temperature patterns for autumn but not for spring. The autumn equinox coincides approximately with the PELT-detected cooling transition point, with a median offset of only +4.0 days, though the effect size is small (Cohen's *d* = 0.25--0.51 for temperate stations), indicating substantial year-to-year variability. In contrast, the spring warming transition consistently lags the vernal equinox by approximately 10 days, and the asymmetry is statistically significant at four of eight stations after BH correction.
 
 This spring--autumn asymmetry is consistent with the well-established phenomenon of thermal lag---the delay between peak solar forcing and peak temperature response due to the thermal inertia of land and ocean surfaces (Trenberth, 1983). In spring, solar radiation increases after the equinox, but oceanic and terrestrial thermal inertia delays the atmospheric temperature response. In autumn, the opposite occurs, but with a smaller lag because radiative cooling is more efficient than solar heating of thermally massive surfaces. Our finding parallels that of Skvareninova et al. (2022), who documented how thermal lag interacts with phenological timing to reshape the relevance of the European "Ice Saints" folklore.
 
-### 4.2 Climate change is eroding autumn validity
+### 4.2 Temporal trends suggest declining autumn correspondence
 
-The most striking temporal finding is the progressive delay of autumn temperature transitions. At four stations, autumn offsets increased significantly over 1950--2025, at rates of +0.12 to +0.18 days per year. Over the 76-year study period, this translates to a cumulative shift of approximately 9--14 days. The era comparison is consistent with this pattern: during 1950--1979, autumn transitions occurred near or even before the equinox at most stations, but by 2000--2025, they had shifted 4--15 days later.
+The most notable temporal finding is the progressive delay of autumn transition points. At four stations, autumn offsets increased significantly over 1950--2025, at rates of +0.12 to +0.18 days per year---a pattern that remained robust under BH correction, Hamed-Rao modified Mann-Kendall variance correction, and HAC standard errors. Over the 76-year study period, this is consistent with a cumulative shift of approximately 9--14 days. The era comparison supports this pattern: during 1950--1979, autumn transitions occurred near or even before the equinox at most stations, but by 2000--2025, they had shifted 4--15 days later.
 
-This finding is consistent with the broader pattern reported by Matczak et al. (2020), who found declining accuracy of Polish weather proverbs over time. Our results provide a more specific mechanism: climate warming extends the summer season, pushing the autumn cooling transition later relative to the astronomically fixed equinox date. The proverb, which was likely calibrated to pre-industrial or early-industrial climate conditions, is progressively losing its predictive value for autumn.
+This pattern is consistent with the broader observation reported by Matczak et al. (2020), who found declining accuracy of Polish weather proverbs over time. Our results suggest a plausible mechanism: warming temperatures extend the summer season, pushing the autumn cooling transition later relative to the astronomically fixed equinox date. However, we cannot attribute this trend specifically to anthropogenic climate change, as other factors---including the Pacific Decadal Oscillation (PDO), urban heat island effects, and land use changes---may also contribute. Disentangling these factors would require a different study design.
 
-Interestingly, spring offsets showed no significant temporal trend. This asymmetry between spring and autumn trends may reflect the earlier onset of spring warming documented in phenological studies globally, which could partially compensate for the thermal lag increase, maintaining a relatively stable offset from the equinox.
+Spring offsets showed no significant temporal trend. This asymmetry between spring and autumn trends is consistent with the earlier onset of spring warming documented in phenological studies globally, which could partially compensate for any thermal lag increase, maintaining a relatively stable offset from the equinox.
 
 ### 4.3 Latitudinal variation and the subtropical exception
 
-The proverb's validity showed limited latitudinal variation among temperate stations (33.6--43.1°N), where autumn offsets ranged from +1.0 to +6.0 days. The clear exception was Naha (26.3°N), where both spring and autumn offsets were substantially larger (medians +15.0 and +13.5 days, respectively) and the spring--autumn asymmetry was non-significant.
+The proverb's validity showed limited latitudinal variation among temperate stations (33.6--43.1°N), where autumn offsets ranged from +1.0 to +6.0 days (Figure 4). The clear exception was Naha (26.3°N), where both spring and autumn offsets were substantially larger (medians +15.0 and +13.5 days, respectively) and the spring--autumn asymmetry was non-significant.
 
 This subtropical anomaly likely reflects the weaker seasonality and stronger oceanic influence at Naha. In subtropical climates, the annual temperature cycle has a lower amplitude and a greater phase lag relative to the solar cycle, making the equinoxes poor predictors of temperature transitions. The proverb, originating in the temperate Japanese mainland, was never intended to describe Okinawan climate.
 
@@ -235,21 +243,27 @@ The segmented regression models achieved high goodness of fit (*R*² = 0.60--0.9
 
 ### 4.5 Limitations
 
-Several limitations should be noted. First, our analysis used only eight stations. While these were selected to span Japan's latitudinal range, they do not capture microclimatic variation, coastal versus inland contrasts, or altitudinal effects. Expanding to the full JMA network of 159 stations would provide more granular spatial coverage.
+Several limitations should be noted.
 
-Second, urban heat island (UHI) effects may influence results at urban stations, particularly Tokyo and Osaka. UHI tends to elevate minimum temperatures more than maximum temperatures, potentially affecting the timing of apparent seasonal transitions. However, we used mean daily temperature, which partially averages out this effect.
+*Estimand definition.* PELT-detected change points represent statistically optimal segmentation of the temperature series, not necessarily transitions that correspond to human thermal perception, agricultural phenology, or climatological definitions of seasonal boundaries. The proverb *atsusa samusa mo higan made* likely refers to a subjective experience of thermal comfort, which depends on humidity, wind, and adaptation---none of which are captured by daily mean temperature alone. Our analysis tests whether a statistical abstraction (PELT change point) approximately coincides with an astronomical event (equinox), which is a necessary but not sufficient condition for the proverb's validity.
 
-Third, the PELT algorithm detects the most prominent change point within the search window, which may not always correspond to the physiologically or perceptually relevant temperature transition. Alternative definitions of "seasonal transition" (e.g., based on threshold crossings or phenological indicators) might yield different results.
+*Search window constraint.* Our primary analysis selected the change point nearest to each equinox within a ±60-day window. This design could, in principle, bias results toward the equinox by restricting the candidate pool. To assess this, we performed a sensitivity analysis with unrestricted change point selection (no window restriction), choosing the nearest change point from all PELT-detected points across the full year. Results were identical in 100% of 606 station-year combinations for both seasons (Supplementary Table S2), demonstrating that the ±60-day restriction had no effect on our findings. This robustness arises because PELT consistently detects major change points near the equinoxes as part of the natural seasonal temperature cycle.
 
-Fourth, the 76-year study period, while substantial, may be insufficient to distinguish anthropogenic warming trends from multi-decadal natural variability (e.g., Pacific Decadal Oscillation). Longer records from stations such as Tokyo (available from 1875) could address this limitation in future work.
+*Station coverage and spatial dependence.* Our analysis used only eight stations, which do not capture microclimatic variation, coastal versus inland contrasts, or altitudinal effects. Furthermore, these stations are not spatially independent: neighboring stations share synoptic weather systems and climate forcing. We did not apply a mixed-effects model with station random effects because eight stations provide insufficient clustering for reliable variance component estimation. Expanding to the full JMA network of 159 stations would provide more granular spatial coverage and enable hierarchical modeling.
 
-Fifth, we performed 24 statistical tests (8 Wilcoxon + 16 Mann-Kendall) without applying a multiple comparison correction such as Bonferroni or Benjamini-Hochberg. We treated each station as an independent geographic unit of analysis, analogous to separate case studies, rather than as repeated tests of a single hypothesis. Under Bonferroni correction (*α* = 0.05/24 = 0.002), three of four significant autumn trends (Nagoya, Osaka, Fukuoka) and most Wilcoxon results would become non-significant, while Sapporo autumn (*p* = 0.003 MK; HAC *p* < 0.001) would remain significant. We note this as a limitation and recommend that readers interpret marginal results cautiously.
+*Urban heat island (UHI).* UHI effects may influence results at urban stations, particularly Tokyo and Osaka. UHI tends to elevate minimum temperatures more than maximum temperatures, potentially affecting the timing of apparent transition points. However, we used mean daily temperature, which partially averages out this effect.
 
-Finally, this study examined only temperature. The proverb *atsusa samusa* encompasses subjective thermal perception, which is also influenced by humidity, wind, and solar radiation. Future analyses incorporating apparent temperature indices (e.g., the Wet Bulb Globe Temperature) may provide a more complete assessment of the proverb's validity.
+*Multiple comparisons.* We performed 24 statistical tests (8 Wilcoxon + 16 Mann-Kendall). Benjamini-Hochberg (BH) correction was applied to control the false discovery rate at *q* < 0.05. After correction, 8 of 10 originally significant tests retained significance: the four Mann-Kendall autumn trends (Sapporo, Nagoya, Osaka, Fukuoka) all survived, while Sapporo and Hiroshima Wilcoxon asymmetry tests became non-significant (Table 4). Conclusions in the main text are based on BH-corrected results.
+
+*Temporal dependence.* The Wilcoxon signed-rank and Mann-Kendall tests assume independence of observations. To address temporal autocorrelation, we supplemented these with block bootstrap Wilcoxon *p*-values (which were uniformly smaller, strengthening conclusions) and Hamed-Rao modified Mann-Kendall tests (which confirmed all four significant autumn trends). These robustness checks indicate that temporal dependence does not inflate our significance findings.
+
+*Study period.* The 76-year study period, while substantial, may be insufficient to distinguish anthropogenic warming trends from multi-decadal natural variability (e.g., Pacific Decadal Oscillation). Longer records from stations such as Tokyo (available from 1875) could address this limitation in future work.
+
+*Temperature only.* The proverb *atsusa samusa* encompasses subjective thermal perception, which is also influenced by humidity, wind, and solar radiation. Future analyses incorporating apparent temperature indices (e.g., the Wet Bulb Globe Temperature) may provide a more complete assessment.
 
 ### 4.6 Implications and future directions
 
-Our findings contribute to the growing literature on the scientific basis of traditional weather knowledge. The proverb *atsusa samusa mo higan made* appears to have been a reasonable empirical rule for autumn in the pre-warming era, but climate change is progressively undermining this correspondence. This has practical implications for public communication: the proverb's continued use may generate false expectations about the timing of autumn cooling, particularly in urban areas where UHI further delays the transition.
+Our findings contribute to the growing literature on the scientific basis of traditional weather knowledge. The proverb *atsusa samusa mo higan made* appears to have been a reasonable empirical rule for autumn in the pre-warming era, but the correspondence between equinox dates and temperature transition points is declining over time. This has practical implications for public communication: the proverb's continued use may generate false expectations about the timing of autumn cooling, particularly in urban areas where UHI further delays the transition.
 
 Future work should extend the station network, incorporate apparent temperature metrics, and compare the proverb's predictive skill against simple climatological forecasts. Cross-cultural comparison with equinox-related weather folklore from other countries (e.g., the European "Altweibersommer" or North American "Indian Summer") would further enrich understanding of how traditional knowledge encodes---and fails to track---climatic patterns.
 
@@ -277,11 +291,15 @@ This research received no specific funding.
 
 ## Data availability
 
-Daily temperature data are publicly available from the Japan Meteorological Agency historical weather database (https://www.data.jma.go.jp/risk/obsdl/). Analysis code and processed data are available at [GitHub repository URL].
+Daily temperature data are publicly available from the Japan Meteorological Agency historical weather database (https://www.data.jma.go.jp/risk/obsdl/). Analysis code and processed data are available at https://github.com/rehabilitation-collaboration/higan-temperature.
 
 ## References
 
+Benjamini Y, Hochberg Y. Controlling the false discovery rate: a practical and powerful approach to multiple testing. *Journal of the Royal Statistical Society: Series B*. 1995;57(1):289-300. doi:10.1111/j.2517-6161.1995.tb02031.x
+
 Chen S, Huang Y, Shao C, Shen B, Shuai Y. Assessing the scientific basis and regional applicability of a Chinese agrometeorological proverb in a warming climate. *Frontiers in Environmental Science*. 2025;13:1661905. doi:10.3389/fenvs.2025.1661905
+
+Hamed KH, Rao AR. A modified Mann-Kendall trend test for autocorrelated data. *Journal of Hydrology*. 1998;204(1-4):182-196. doi:10.1016/S0022-1694(97)00125-X
 
 Kendall MG. *Rank Correlation Methods*. London: Charles Griffin; 1948.
 
@@ -305,12 +323,12 @@ Wilcoxon F. Individual comparisons by ranking methods. *Biometrics Bulletin*. 19
 
 **Figure 1.** Distribution of PELT-detected temperature transition offsets from equinox dates across all eight stations (1950--2025). Positive values indicate transitions occurring after the equinox. Box plots show median, interquartile range, and 1.5× IQR whiskers. Spring offsets (left) are consistently larger than autumn offsets (right).
 
-**Figure 2.** Annual temperature profiles with equinox dates and PELT-detected transition points for Tokyo (1950--2025 mean). Vertical dashed lines indicate the vernal equinox (DOY ~80) and autumnal equinox (DOY ~266). The grey shaded region shows ±1 SD of daily temperatures.
+**Figure 2.** Annual temperature profiles with equinox dates and PELT-detected transition points for Tokyo (1950--2025 mean). Vertical dashed lines indicate the vernal equinox (DOY ~80) and autumnal equinox (DOY ~266). The grey shaded region shows ±1 SD of daily temperatures. (Referenced in §3.1.)
 
-**Figure 3.** Temporal trends in autumn equinox offsets (1950--2025) for four stations with significant Mann-Kendall trends. Sen's slope and *p*-values are shown for each station. The increasing trend indicates progressive delay of autumn cooling relative to the equinox.
+**Figure 3.** Temporal trends in autumn equinox offsets (1950--2025) for four stations with significant Mann-Kendall trends. Sen's slope and *p*-values are shown for each station. The increasing trend indicates progressive delay of autumn cooling relative to the equinox. (Referenced in §3.4.)
 
-**Figure 4.** Latitudinal comparison of spring and autumn equinox offsets across eight stations. The subtropical station Naha (26.3°N) exhibits distinctly larger offsets in both seasons. Error bars show interquartile ranges.
+**Figure 4.** Latitudinal comparison of spring and autumn equinox offsets across eight stations. The subtropical station Naha (26.3°N) exhibits distinctly larger offsets in both seasons. Error bars show interquartile ranges. (Referenced in §4.3.)
 
-**Figure 5.** Era-specific median equinox offsets for autumn. The baseline period (1950--1979) shows offsets near zero, while the recent period (2000--2025) shows substantially delayed transitions at all temperate stations.
+**Figure 5.** Era-specific median equinox offsets for autumn. The baseline period (1950--1979) shows offsets near zero, while the recent period (2000--2025) shows substantially delayed transitions at all temperate stations. (Referenced in §3.5.)
 
-**Figure 6.** Offset histograms for representative stations (Tokyo, Fukuoka, Naha) showing the distribution of spring (blue) and autumn (orange) transition offsets. Dashed vertical lines indicate the equinox (offset = 0).
+**Figure 6.** Offset histograms for representative stations (Tokyo, Fukuoka, Naha) showing the distribution of spring (blue) and autumn (orange) transition offsets. Dashed vertical lines indicate the equinox (offset = 0). (Referenced in §3.1.)
