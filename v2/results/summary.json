@@ -1,0 +1,242 @@
+{
+ "candidates": {
+  "autumn": {
+   "day": 266,
+   "n_after": 0,
+   "n_on_or_before": 606,
+   "n_with_day": 606
+  },
+  "n_station_years": 606,
+  "shift": {
+   "max": 2,
+   "min": 1,
+   "n_positive": 606
+  },
+  "spring": {
+   "day": 81,
+   "n_after": 590,
+   "n_on_or_before": 16,
+   "n_with_day": 606
+  }
+ },
+ "change_points": {
+  "fewest_reversed_max_mean": 3.3745874587458746,
+  "fewest_reversed_settings": [
+   "jump5_gamma0.25",
+   "jump1_gamma0.25",
+   "jump5_penalty4",
+   "jump1_penalty4",
+   "jump5_penalty3",
+   "jump1_penalty3",
+   "jump5_gamma0.5",
+   "jump1_gamma0.5"
+  ],
+  "first_mean": 4.141914191419142,
+  "max_mean": 5.823432343234323,
+  "mean_by_setting": {
+   "jump10": 4.0594059405940595,
+   "jump1_gamma0.25": 2.2095709570957096,
+   "jump1_gamma0.5": 3.3745874587458746,
+   "jump1_gamma0.6": 3.633663366336634,
+   "jump1_gamma0.7": 3.8366336633663365,
+   "jump1_gamma0.8": 3.957095709570957,
+   "jump1_gamma1.25": 4.420792079207921,
+   "jump1_gamma1.5": 4.602310231023102,
+   "jump1_gamma2": 4.917491749174918,
+   "jump1_gamma4": 5.47029702970297,
+   "jump1_min21": 4.196369636963697,
+   "jump1_min28": 4.191419141914191,
+   "jump1_min7": 4.196369636963697,
+   "jump1_penalty1": 5.823432343234323,
+   "jump1_penalty1.2": 5.338283828382838,
+   "jump1_penalty1.5": 4.787128712871287,
+   "jump1_penalty1.6": 4.648514851485149,
+   "jump1_penalty1.8": 4.397689768976898,
+   "jump1_penalty2": 4.196369636963697,
+   "jump1_penalty2.2": 3.9917491749174916,
+   "jump1_penalty2.4": 3.871287128712871,
+   "jump1_penalty2.6": 3.665016501650165,
+   "jump1_penalty2.8": 3.48019801980198,
+   "jump1_penalty3": 3.31023102310231,
+   "jump1_penalty4": 2.5132013201320134,
+   "jump2": 4.198019801980198,
+   "jump3": 4.1683168316831685,
+   "jump4": 4.146864686468647,
+   "jump5_gamma0.25": 2.1963696369636962,
+   "jump5_gamma0.5": 3.3234323432343236,
+   "jump5_gamma0.6": 3.5858085808580857,
+   "jump5_gamma0.7": 3.782178217821782,
+   "jump5_gamma0.8": 3.9042904290429044,
+   "jump5_gamma1.25": 4.341584158415841,
+   "jump5_gamma1.5": 4.516501650165017,
+   "jump5_gamma2": 4.760726072607261,
+   "jump5_gamma4": 5.267326732673268,
+   "jump5_min21": 4.14026402640264,
+   "jump5_min28": 4.132013201320132,
+   "jump5_min7": 4.141914191419142,
+   "jump5_penalty1": 5.729372937293729,
+   "jump5_penalty1.2": 5.224422442244224,
+   "jump5_penalty1.5": 4.693069306930693,
+   "jump5_penalty1.6": 4.561056105610561,
+   "jump5_penalty1.8": 4.326732673267327,
+   "jump5_penalty2": 4.141914191419142,
+   "jump5_penalty2.2": 3.9455445544554455,
+   "jump5_penalty2.4": 3.792079207920792,
+   "jump5_penalty2.6": 3.597359735973597,
+   "jump5_penalty2.8": 3.429042904290429,
+   "jump5_penalty3": 3.221122112211221,
+   "jump5_penalty4": 2.4405940594059405,
+   "jump6": 4.1138613861386135,
+   "jump7": 4.095709570957096
+  },
+  "min_mean": 2.1963696369636962,
+  "n_reversed": 7,
+  "n_spring_significant": 9,
+  "rest_reversed_min_mean": 3.429042904290429,
+  "rest_reversed_n": 46,
+  "rest_reversed_n_reversed": 0,
+  "rest_spring_autumn_significant": {
+   "max": 6,
+   "min": 0
+  },
+  "rest_spring_n": 45,
+  "reversed_within_fewest": 8,
+  "spring_significant_max_stations": 7,
+  "spring_significant_within_fewest": 9
+ },
+ "curve_min": {
+  "day": 321,
+  "distance": 5.0,
+  "n_days": 1
+ },
+ "days": {
+  "autumn": {
+   "max": 267,
+   "median": 266,
+   "min": 266
+  },
+  "n_calendar_years": 76,
+  "spring": {
+   "max": 81,
+   "median": 80,
+   "min": 79
+  }
+ },
+ "first_by_station": {
+  "autumn": {
+   "max": 36.271186440677965,
+   "min": 1.694915254237288
+  },
+  "spring": {
+   "max": 52.54237288135594,
+   "min": 20.0
+  }
+ },
+ "gaps": {
+  "filled": [
+   [
+    "naha",
+    1954,
+    31,
+    [
+     "07"
+    ]
+   ]
+  ],
+  "filled_days": 31,
+  "years_without_temperature": [
+   [
+    "naha",
+    1950
+   ],
+   [
+    "naha",
+    1951
+   ]
+  ]
+ },
+ "grid": {
+  "autumn_median_offset": {
+   "max": 30.0,
+   "min": -1.0
+  },
+  "autumn_share": {
+   "max": 49.152542372881356,
+   "min": 5.084745762711865
+  },
+  "n_autumn_share_smaller": 47,
+  "n_autumn_slope_positive": {
+   "max": 8.0,
+   "min": 4.0
+  },
+  "n_autumn_trend_significant": {
+   "max": 4.0,
+   "min": 0.0
+  },
+  "n_distance_significant": {
+   "max": 7.0,
+   "min": 0.0
+  },
+  "n_settings": 54,
+  "n_settings_autumn_offset_larger": 8,
+  "n_settings_more_spring_closer": 8,
+  "n_settings_signed_spring_earlier": 13,
+  "n_settings_signed_spring_later": 24,
+  "n_settings_spring_offset_larger": 46,
+  "n_signed_significant": {
+   "max": 7.0,
+   "min": 0.0
+  },
+  "n_signed_spring_earlier": {
+   "max": 7.0,
+   "min": 0.0
+  },
+  "n_signed_spring_later": {
+   "max": 4.0,
+   "min": 0.0
+  },
+  "n_spring_share_smaller": 7,
+  "spring_median_offset": {
+   "max": 31.0,
+   "min": 2.0
+  },
+  "spring_share": {
+   "max": 44.40677966101695,
+   "min": 20.677966101694913
+  }
+ },
+ "reference_daily": {
+  "autumn_median_offset": 5.0,
+  "autumn_share_days_as_close_pct": 12.88135593220339,
+  "n_distance_significant_autumn_nearer": 3.0,
+  "n_signed_significant_spring_later": 1.0,
+  "setting": "jump1_penalty2",
+  "spring_median_offset": 9.0,
+  "spring_share_days_as_close_pct": 34.23728813559322
+ },
+ "segmented": {
+  "n_stations_spring_nearer": 6
+ },
+ "software": {
+  "numpy": "2.4.3",
+  "pandas": "3.0.1",
+  "pymannkendall": "1.4.3",
+  "python": "3.14.3",
+  "ruptures": "1.1.9",
+  "scipy": "1.17.1",
+  "statsmodels": "0.14.6"
+ },
+ "stations": {
+  "lat_max": 43.06,
+  "lat_min": 26.206666666666667
+ },
+ "synthetic_max_pct": 9.5,
+ "window_missing": {
+  "first": 0,
+  "max": 15,
+  "min": 1,
+  "n_settings": 12,
+  "naha": 65,
+  "total": 66
+ }
+}

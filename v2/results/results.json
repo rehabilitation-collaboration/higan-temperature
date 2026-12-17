@@ -1,0 +1,686 @@
+{
+ "first": {
+  "counts": {
+   "autumn_closer": [
+    "sapporo",
+    "sendai",
+    "tokyo",
+    "nagoya",
+    "osaka",
+    "hiroshima",
+    "fukuoka",
+    "naha"
+   ],
+   "autumn_slope_positive": [
+    "sapporo",
+    "sendai",
+    "tokyo",
+    "nagoya",
+    "osaka",
+    "hiroshima",
+    "fukuoka",
+    "naha"
+   ],
+   "significant": {
+    "autumn_trend_p": [
+     "sapporo",
+     "nagoya",
+     "osaka",
+     "fukuoka"
+    ],
+    "distance_p": [
+     "sendai",
+     "tokyo",
+     "nagoya",
+     "osaka"
+    ],
+    "signed_p": [
+     "tokyo",
+     "osaka"
+    ],
+    "spring_trend_p": []
+   },
+   "spring_closer": []
+  },
+  "offsets": {
+   "autumn": {
+    "by_station": {
+     "fukuoka": {
+      "by_equinox_pct": 47.368421052631575,
+      "median_offset": 4.0,
+      "n_years": 76
+     },
+     "hiroshima": {
+      "by_equinox_pct": 44.73684210526316,
+      "median_offset": 4.5,
+      "n_years": 76
+     },
+     "nagoya": {
+      "by_equinox_pct": 43.42105263157895,
+      "median_offset": 4.5,
+      "n_years": 76
+     },
+     "naha": {
+      "by_equinox_pct": 21.62162162162162,
+      "median_offset": 14.5,
+      "n_years": 74
+     },
+     "osaka": {
+      "by_equinox_pct": 43.42105263157895,
+      "median_offset": 4.0,
+      "n_years": 76
+     },
+     "sapporo": {
+      "by_equinox_pct": 32.89473684210527,
+      "median_offset": 5.0,
+      "n_years": 76
+     },
+     "sendai": {
+      "by_equinox_pct": 38.15789473684211,
+      "median_offset": 7.0,
+      "n_years": 76
+     },
+     "tokyo": {
+      "by_equinox_pct": 50.0,
+      "median_offset": 2.0,
+      "n_years": 76
+     }
+    },
+    "pooled": {
+     "by_equinox_pct": 40.26402640264026,
+     "median_offset": 5.0,
+     "n_years": 606
+    },
+    "years_without": 0
+   },
+   "spring": {
+    "by_station": {
+     "fukuoka": {
+      "by_equinox_pct": 25.0,
+      "median_offset": 11.0,
+      "n_years": 76
+     },
+     "hiroshima": {
+      "by_equinox_pct": 25.0,
+      "median_offset": 11.0,
+      "n_years": 76
+     },
+     "nagoya": {
+      "by_equinox_pct": 32.89473684210527,
+      "median_offset": 6.0,
+      "n_years": 76
+     },
+     "naha": {
+      "by_equinox_pct": 22.972972972972975,
+      "median_offset": 16.0,
+      "n_years": 74
+     },
+     "osaka": {
+      "by_equinox_pct": 19.736842105263158,
+      "median_offset": 11.0,
+      "n_years": 76
+     },
+     "sapporo": {
+      "by_equinox_pct": 25.0,
+      "median_offset": 11.0,
+      "n_years": 76
+     },
+     "sendai": {
+      "by_equinox_pct": 18.421052631578945,
+      "median_offset": 16.0,
+      "n_years": 76
+     },
+     "tokyo": {
+      "by_equinox_pct": 23.684210526315788,
+      "median_offset": 11.0,
+      "n_years": 76
+     }
+    },
+    "pooled": {
+     "by_equinox_pct": 24.09240924092409,
+     "median_offset": 11.0,
+     "n_years": 606
+    },
+    "years_without": 0
+   }
+  },
+  "shifted_target": {
+   "autumn": {
+    "by_station": {
+     "fukuoka": {
+      "median_distance_all_days": 17.0,
+      "median_distance_equinox": 10.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 15.593220338983052
+     },
+     "hiroshima": {
+      "median_distance_all_days": 17.5,
+      "median_distance_equinox": 10.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 19.322033898305087
+     },
+     "nagoya": {
+      "median_distance_all_days": 17.0,
+      "median_distance_equinox": 7.5,
+      "n_years": 76,
+      "share_days_as_close_pct": 5.084745762711865
+     },
+     "naha": {
+      "median_distance_all_days": 18.0,
+      "median_distance_equinox": 14.5,
+      "n_years": 74,
+      "share_days_as_close_pct": 36.271186440677965
+     },
+     "osaka": {
+      "median_distance_all_days": 18.0,
+      "median_distance_equinox": 5.5,
+      "n_years": 76,
+      "share_days_as_close_pct": 1.694915254237288
+     },
+     "sapporo": {
+      "median_distance_all_days": 16.0,
+      "median_distance_equinox": 10.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 17.966101694915253
+     },
+     "sendai": {
+      "median_distance_all_days": 17.5,
+      "median_distance_equinox": 10.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 18.64406779661017
+     },
+     "tokyo": {
+      "median_distance_all_days": 17.5,
+      "median_distance_equinox": 9.5,
+      "n_years": 76,
+      "share_days_as_close_pct": 13.559322033898304
+     }
+    },
+    "pooled": {
+     "median_distance_all_days": 17.0,
+     "median_distance_equinox": 10.0,
+     "n_years": 606,
+     "share_days_as_close_pct": 18.64406779661017
+    }
+   },
+   "spring": {
+    "by_station": {
+     "fukuoka": {
+      "median_distance_all_days": 17.0,
+      "median_distance_equinox": 12.5,
+      "n_years": 76,
+      "share_days_as_close_pct": 33.89830508474576
+     },
+     "hiroshima": {
+      "median_distance_all_days": 17.5,
+      "median_distance_equinox": 11.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 24.06779661016949
+     },
+     "nagoya": {
+      "median_distance_all_days": 17.0,
+      "median_distance_equinox": 11.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 21.694915254237287
+     },
+     "naha": {
+      "median_distance_all_days": 18.0,
+      "median_distance_equinox": 19.0,
+      "n_years": 74,
+      "share_days_as_close_pct": 52.54237288135594
+     },
+     "osaka": {
+      "median_distance_all_days": 18.0,
+      "median_distance_equinox": 11.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 27.45762711864407
+     },
+     "sapporo": {
+      "median_distance_all_days": 16.0,
+      "median_distance_equinox": 11.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 20.0
+     },
+     "sendai": {
+      "median_distance_all_days": 17.5,
+      "median_distance_equinox": 16.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 43.050847457627114
+     },
+     "tokyo": {
+      "median_distance_all_days": 17.5,
+      "median_distance_equinox": 12.0,
+      "n_years": 76,
+      "share_days_as_close_pct": 22.71186440677966
+     }
+    },
+    "pooled": {
+     "median_distance_all_days": 17.0,
+     "median_distance_equinox": 14.0,
+     "n_years": 606,
+     "share_days_as_close_pct": 38.983050847457626
+    }
+   }
+  },
+  "synthetic_rejection": {
+   "fukuoka": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 5.1
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.1000000000000005
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 6.6000000000000005
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 3.8
+    }
+   },
+   "hiroshima": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.1000000000000005
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.5
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 5.4
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 2.1999999999999997
+    }
+   },
+   "nagoya": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 6.1
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 8.200000000000001
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.9
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 2.8000000000000003
+    }
+   },
+   "naha": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 3.9
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 5.4
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 2.8000000000000003
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 2.6
+    }
+   },
+   "osaka": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 5.6000000000000005
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 3.9
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 9.0
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.8
+    }
+   },
+   "sapporo": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 2.1999999999999997
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 6.0
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.1000000000000005
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.9
+    }
+   },
+   "sendai": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 2.3
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 5.2
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 5.5
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.7
+    }
+   },
+   "tokyo": {
+    "autumn_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 3.2
+    },
+    "distance": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 5.1
+    },
+    "signed": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 9.5
+    },
+    "spring_trend": {
+     "n": 1000,
+     "no_p": 0,
+     "pct": 4.3999999999999995
+    }
+   }
+  },
+  "tests": {
+   "fukuoka": {
+    "autumn_n_years": 76,
+    "autumn_sen_slope": 0.16666666666666666,
+    "autumn_trend_p": 0.01130946993024673,
+    "autumn_trend_q": 0.03927272379583826,
+    "distance_median": 4.0,
+    "distance_p": 0.058519208901627436,
+    "distance_q": 0.11504917770333169,
+    "n_pairs": 76,
+    "signed_median": 6.5,
+    "signed_p": 0.05666301492525295,
+    "signed_q": 0.11504917770333169,
+    "spring_n_years": 76,
+    "spring_sen_slope": -0.08733790999237223,
+    "spring_trend_p": 0.20319658429204202,
+    "spring_trend_q": 0.295558668061152
+   },
+   "hiroshima": {
+    "autumn_n_years": 76,
+    "autumn_sen_slope": 0.11363636363636363,
+    "autumn_trend_p": 0.05246903419674287,
+    "autumn_trend_q": 0.11504917770333169,
+    "distance_median": 3.0,
+    "distance_p": 0.020934633947943093,
+    "distance_q": 0.06090075330310718,
+    "n_pairs": 76,
+    "signed_median": 6.0,
+    "signed_p": 0.1635429487126755,
+    "signed_q": 0.24920830280026743,
+    "spring_n_years": 76,
+    "spring_sen_slope": 0.0,
+    "spring_trend_p": 0.39635282064144794,
+    "spring_trend_q": 0.5284704275219306
+   },
+   "nagoya": {
+    "autumn_n_years": 76,
+    "autumn_sen_slope": 0.12244897959183673,
+    "autumn_trend_p": 0.012272726186199456,
+    "autumn_trend_q": 0.03927272379583826,
+    "distance_median": 4.5,
+    "distance_p": 0.001849771872213992,
+    "distance_q": 0.019730899970282583,
+    "n_pairs": 76,
+    "signed_median": -1.0,
+    "signed_p": 0.9051816873762206,
+    "signed_q": 0.965527133201302,
+    "spring_n_years": 76,
+    "spring_sen_slope": 0.0,
+    "spring_trend_p": 0.6653112602325715,
+    "spring_trend_q": 0.8188446279785495
+   },
+   "naha": {
+    "autumn_n_years": 74,
+    "autumn_sen_slope": 0.09259259259259259,
+    "autumn_trend_p": 0.1342396358706277,
+    "autumn_trend_q": 0.21478341739300433,
+    "distance_median": 1.5,
+    "distance_p": 0.06918750560034863,
+    "distance_q": 0.12300000995617534,
+    "n_pairs": 74,
+    "signed_median": 1.0,
+    "signed_p": 0.8314431540327143,
+    "signed_q": 0.9412040508112093,
+    "spring_n_years": 74,
+    "spring_sen_slope": 0.0,
+    "spring_trend_p": 0.8001527554378753,
+    "spring_trend_q": 0.9412040508112093
+   },
+   "osaka": {
+    "autumn_n_years": 76,
+    "autumn_sen_slope": 0.11764705882352941,
+    "autumn_trend_p": 0.01159490966629484,
+    "autumn_trend_q": 0.03927272379583826,
+    "distance_median": 6.0,
+    "distance_p": 0.0005382871504630305,
+    "distance_q": 0.008612594407408488,
+    "n_pairs": 76,
+    "signed_median": 7.0,
+    "signed_p": 0.007295678676770907,
+    "signed_q": 0.038910286276111504,
+    "spring_n_years": 76,
+    "spring_sen_slope": 0.0,
+    "spring_trend_p": 0.8529661710476584,
+    "spring_trend_q": 0.9412040508112093
+   },
+   "sapporo": {
+    "autumn_n_years": 76,
+    "autumn_sen_slope": 0.16035530621785882,
+    "autumn_trend_p": 0.0027592619894669657,
+    "autumn_trend_q": 0.022074095915735725,
+    "distance_median": 4.0,
+    "distance_p": 0.03247841062796789,
+    "distance_q": 0.08660909500791437,
+    "n_pairs": 76,
+    "signed_median": 1.5,
+    "signed_p": 0.9752058221082827,
+    "signed_q": 0.9855761623363881,
+    "spring_n_years": 76,
+    "spring_sen_slope": 0.0,
+    "spring_trend_p": 0.23338790412665933,
+    "spring_trend_q": 0.3247136057414391
+   },
+   "sendai": {
+    "autumn_n_years": 76,
+    "autumn_sen_slope": 0.10416666666666667,
+    "autumn_trend_p": 0.06111987565489496,
+    "autumn_trend_q": 0.11504917770333169,
+    "distance_median": 6.0,
+    "distance_p": 0.009112601378242898,
+    "distance_q": 0.03927272379583826,
+    "n_pairs": 76,
+    "signed_median": 6.0,
+    "signed_p": 0.04903568879828249,
+    "signed_q": 0.11504917770333169,
+    "spring_n_years": 76,
+    "spring_sen_slope": 0.0,
+    "spring_trend_p": 0.5778494106350534,
+    "spring_trend_q": 0.7396472456128683
+   },
+   "tokyo": {
+    "autumn_n_years": 76,
+    "autumn_sen_slope": 0.03125,
+    "autumn_trend_p": 0.092431871521238,
+    "autumn_trend_q": 0.15567473098313767,
+    "distance_median": 5.5,
+    "distance_p": 0.00010871874430567804,
+    "distance_q": 0.0034789998177816974,
+    "n_pairs": 76,
+    "signed_median": 7.0,
+    "signed_p": 0.004611212146459984,
+    "signed_q": 0.029511757737343897,
+    "spring_n_years": 76,
+    "spring_sen_slope": 0.0,
+    "spring_trend_p": 0.9855761623363881,
+    "spring_trend_q": 0.9855761623363881
+   }
+  }
+ },
+ "first_setting": "jump5_penalty2",
+ "segmented": {
+  "autumn": {
+   "by_station": {
+    "fukuoka": {
+     "by_equinox_pct": 78.94736842105263,
+     "median_offset": -26.5,
+     "n_years": 76
+    },
+    "hiroshima": {
+     "by_equinox_pct": 84.21052631578947,
+     "median_offset": -25.5,
+     "n_years": 76
+    },
+    "nagoya": {
+     "by_equinox_pct": 86.8421052631579,
+     "median_offset": -26.5,
+     "n_years": 76
+    },
+    "naha": {
+     "by_equinox_pct": 63.51351351351351,
+     "median_offset": -5.5,
+     "n_years": 74
+    },
+    "osaka": {
+     "by_equinox_pct": 88.1578947368421,
+     "median_offset": -26.0,
+     "n_years": 76
+    },
+    "sapporo": {
+     "by_equinox_pct": 76.31578947368422,
+     "median_offset": -22.5,
+     "n_years": 76
+    },
+    "sendai": {
+     "by_equinox_pct": 82.89473684210526,
+     "median_offset": -24.0,
+     "n_years": 76
+    },
+    "tokyo": {
+     "by_equinox_pct": 88.1578947368421,
+     "median_offset": -24.5,
+     "n_years": 76
+    }
+   },
+   "pooled": {
+    "by_equinox_pct": 81.1881188118812,
+    "median_offset": -23.0,
+    "n_years": 606
+   },
+   "years_without": 2
+  },
+  "spring": {
+   "by_station": {
+    "fukuoka": {
+     "by_equinox_pct": 73.68421052631578,
+     "median_offset": -21.5,
+     "n_years": 76
+    },
+    "hiroshima": {
+     "by_equinox_pct": 76.31578947368422,
+     "median_offset": -20.5,
+     "n_years": 76
+    },
+    "nagoya": {
+     "by_equinox_pct": 81.57894736842105,
+     "median_offset": -22.5,
+     "n_years": 76
+    },
+    "naha": {
+     "by_equinox_pct": 59.45945945945946,
+     "median_offset": -7.5,
+     "n_years": 74
+    },
+    "osaka": {
+     "by_equinox_pct": 80.26315789473685,
+     "median_offset": -19.5,
+     "n_years": 76
+    },
+    "sapporo": {
+     "by_equinox_pct": 82.89473684210526,
+     "median_offset": -23.5,
+     "n_years": 76
+    },
+    "sendai": {
+     "by_equinox_pct": 85.52631578947368,
+     "median_offset": -20.0,
+     "n_years": 76
+    },
+    "tokyo": {
+     "by_equinox_pct": 76.31578947368422,
+     "median_offset": -15.0,
+     "n_years": 76
+    }
+   },
+   "pooled": {
+    "by_equinox_pct": 77.06270627062707,
+    "median_offset": -20.0,
+    "n_years": 606
+   },
+   "years_without": 2
+  }
+ },
+ "settings_file": "v2/settings.tsv"
+}
