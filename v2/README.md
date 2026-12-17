@@ -63,11 +63,13 @@ the notice with the numbers from `results.json` and `summary.json`.
   absolute offsets (spring against autumn of the same year) and Mann-Kendall tests with Sen's slope of
   each season's offsets; the 32 tests corrected together by Benjamini-Hochberg; the rate at which each
   test gives P < 0.05 on 1,000 synthetic series per station without a difference or a trend (seeds in
-  `config.py`); and the segmented-regression breakpoint within 60 days of each equinox.
-- The distance measure and the settings were chosen after the first version's results and the audit's had been seen,
-  and fixed before the first run of this code. After its first results, four columns were added to `grid.csv` (the
-  stations with a significant difference in distance, and in signed offsets, split by direction) and several
-  counts to `summary.json`; none of them changed another output.
+  `config.py`); and the breakpoint of a two-piece line fitted to the temperatures within 60 days of each equinox,
+  searched within 50 days of it.
+- The distance measure and the settings were chosen after the results of the first version, of the audit and of an
+  unposted correction that had run these settings had been seen, and fixed before the first run of this code. After
+  its first results, four columns were added to `grid.csv` (the stations with a significant difference in distance,
+  and in signed offsets, split by direction) and several counts to `summary.json`; none of them changed another
+  output.
 
 ## Where the numbers of the notice are
 
@@ -81,8 +83,8 @@ the notice with the numbers from `results.json` and `summary.json`.
   `autumn_median_offset` in `results/grid.csv`, the medians of the signed offsets pooled over the stations (positive after the equinox), as in
   the paper's abstract. They are counted in `results/summary.json` as `grid.n_settings_spring_offset_larger` and
   `grid.n_settings_autumn_offset_larger`. By the median distance, which has no sign, 7 settings are reversed. Six
-  of the 54 settings change only the minimum segment and give the same results as the setting they vary; none of the
-  8 is among them.
+  of the 54 settings change only the minimum segment and give the same values in `grid.csv` as the setting they vary;
+  none of the 8 is among them.
 - The autumn trend at 4 stations in the paper and at 0 to 4 in the reanalysis: `first.counts.significant` in
   `results/results.json` (`autumn_trend_p`) and `n_autumn_trend_significant` in `results/grid.csv`.
   Every significant trend is toward later dates.
